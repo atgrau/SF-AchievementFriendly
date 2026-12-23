@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4B04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\asi.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\config.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\game.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\log.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\memory.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\patch.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\pch.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\plugins.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\sfaf.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\text.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\version.h"><Filter>Header Files</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\asi.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\config.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\dllmain.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\game.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\log.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\memory.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\patch.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\pch.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\plugins.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\sfaf.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\text.cpp"><Filter>Source Files</Filter></ClCompile>
+  </ItemGroup>
+</Project>
