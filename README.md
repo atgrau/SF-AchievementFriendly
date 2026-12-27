@@ -1,83 +1,120 @@
-# SFAF - Starfield Achievement Friendly
+# Achievement Friendly (SFAF)
 
-Mantiene los logros de Starfield cuando juegas con **un único mod concreto**, el que tú elijas. Con
-cualquier otra combinación de mods no hace nada, y el juego se comporta exactamente igual que sin SFAF.
+![Achievement Friendly 1.0](images/title_1.0.png)
 
-## Cómo decide
+**[Website](https://atgrau.github.io/SF-AchievementFriendly/)** · **[Download 1.0](https://github.com/atgrau/SF-AchievementFriendly/releases/tag/v1.0)**
 
-Al arrancar el juego, SFAF lee `%LocalAppData%\Starfield\Plugins.txt` y cuenta los plugins activos
-(las líneas que empiezan por `*`):
+Keeps Starfield achievements enabled with the mods **you authorize**, one by one, in a configurable list. With anything else, the game disables them as always.
 
-| Plugins activos | Resultado |
+**Works with the game in any language.**
+
+## Not a blanket unlocker
+
+Achievement enablers usually remove the check of the game, so everything passes. SFAF keeps the check and only answers for the mods in your list:
+
+| What is active | Achievements |
 |---|---|
-| Solo uno, y es `AllowedMod` | **Bypass ACTIVO**: los logros siguen activos con ese mod |
-| Ninguno | DESACTIVADO: el juego es vanilla y funciona de forma nativa |
-| Más de uno | DESACTIVADO: el juego desactiva los logros como siempre |
-| Uno que no es `AllowedMod` | DESACTIVADO: el juego desactiva los logros como siempre |
+| Only mods in your list | Enabled |
+| Achievement friendly Creations, alone or with mods in your list | Enabled |
+| Any mod that is not in your list, even a single one | Disabled by the game |
+| Console commands that the game penalizes | Disabled by the game |
+| A save already marked as modded | Disabled by the game |
 
-La comparación con `AllowedMod` no distingue mayúsculas de minúsculas.
+The list is empty when you install it: nothing is authorized until you write its name.
 
-**La consola sigue contando.** Aunque el bypass esté activo, ejecutar un comando de consola
-desactiva los logros y marca la partida, igual que en el juego sin modificar. SFAF solo perdona
-al mod permitido, no a la consola.
+SFAF cannot know what a mod does. It trusts your list, so authorize only mods that you consider fair.
 
-## Instalación
+### What it does not touch
 
-Copia `vcruntime140_1.dll` en la carpeta del juego, la misma que contiene `Starfield.exe`:
+- **Console commands.** Their detection is not intercepted. A command that disables achievements in the base game still does, and still marks the save.
+- **Saves already marked as modded.** They are not cleaned or repaired.
+- **The missing content warning** when you load a save that needs a mod you no longer have.
+- **Achievements themselves.** It does not unlock any: you still have to earn them.
+- **Files of the game.** Changes are made in memory, and removing the mod removes them.
 
-- Steam: `C:\Program Files (x86)\Steam\steamapps\common\Starfield`
-- Game Pass: `C:\XboxGames\Starfield\Content` (no está garantizado que funcione)
+If something is not as expected (another game version, a missing or wrong configuration file, a plugin list that cannot be read), SFAF does nothing and the game decides.
 
-La primera vez que arranques el juego se creará `sfaf.cfg` en esa carpeta. Abre el fichero y pon en
-`AllowedMod` el nombre exacto de tu plugin, por ejemplo `AllowedMod: MiMod.esm`.
+## Requirements
 
-## Configuración (`sfaf.cfg`)
+- Starfield **1.16.244** on Steam. With any other version it does nothing, and the log says so.
+- [Starfield Script Extender (SFSE)](https://sfse.silverlock.org/) 0.2.21.
+- [Address Library for SFSE Plugins](https://www.nexusmods.com/starfield/mods/3256), with the file for 1.16.244.
 
-| Clave | Por defecto | Qué hace |
-|---|---|---|
-| `AllowedMod` | `MiModUnico.esm` | El único plugin con el que se mantienen los logros |
-| `ShowInGameMessage` | `false` | Sustituye el aviso de la primera vez que abres la consola por el estado de SFAF (ACTIVO/DESACTIVADO y el motivo) |
-| `ShowConsole` | `false` | Abre una ventana con el log en tiempo real |
-| `RunInBackground` | `true` | El juego no se pausa al cambiar a otra ventana (no afecta a los logros) |
-| `AsiLoader` | `false` | Carga los `.asi`/`.dll` de `AsiFolder` al iniciar |
-| `AsiFolder` | `SFAF ASI` | Carpeta, relativa a la del juego, de los `.asi`/`.dll` |
-| `AsiReloadKey` | `122` (F11) | Tecla para recargarlos ([códigos de tecla](https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes)) |
-| `AsiReloadModifier` | `160` (Shift izq.) | Tecla que hay que mantener pulsada a la vez (`0` = ninguna) |
+## Installation
+
+1. Download the [latest release](https://github.com/atgrau/SF-AchievementFriendly/releases/latest) and install it with a mod manager, or copy its `SFSE` folder to the game's `Data` folder.
+2. Remove any other achievement enabler. They let every mod pass, so your list would have no effect.
+3. Write your mods in `Data\SFSE\Plugins\SFAF.ini`.
+4. Start the game with `sfse_loader.exe`.
+
+## Configuration
+
+```ini
+[General]
+enabled = true
+
+[Mods]
+OutOfStock.esm
+FastTravelRestrictions.esm
+AnotherMod.esm = <SHA-256 of the file>
+```
+
+- One mod per line, with its exact file name and extension. Upper and lower case are the same. There are no wildcards.
+- Every active mod that the game counts must be in the list.
+- Achievement friendly Creations do not need to be there: SFAF recognizes them with the catalog of the game.
+- The SHA-256 is optional. With it, only that exact version of the file is authorized, and an update has to be authorized again.
+- The file is read once, when the game starts. With any error in it, no mod is authorized.
+
+Like the game, SFAF only looks at plugins (`.esm`, `.esp`, `.esl`). Mods without one, such as loose textures or other SFSE plugins, do not count for either.
 
 ## Log
 
-`sfaf.log`, en la carpeta del juego, indica qué plugins se han detectado y si el bypass está activo:
+`Documents\My Games\Starfield\SFSE\Logs\SFAF.log` shows what was decided about each plugin, and why:
 
 ```
-[SFAF] [INFO] 10:15:02 [Plugins] C:\Users\...\Starfield\Plugins.txt: 1 activos, 3 inactivos
-[SFAF] [INFO] 10:15:02 [Plugins] Activo: MiMod.esm
-[SFAF] [INFO] 10:15:02 [Bypass] Bypass selectivo ACTIVO: MiMod.esm es el unico mod activo
+SFAF 1.0.0 - game 1.16.244, SFSE 0.2.21
+SFAF.ini: 1 mod(s) in the list
+Hook: installed
+[OK] sfta01.esm - achievement friendly Creation
+[OK] OutOfStock.esm - in the list
+[NO] Other.esm - not in the list
+     sha256 = "..."
+Result: 1 plugin(s) not allowed, the game's answer is not changed
 ```
 
-## Limitaciones
+If everything is authorized, the last line is `Result: filter applied, ...`.
 
-- La decisión se toma al arrancar el juego. Si activas otra Creation desde el menú del juego, SFAF
-  no se entera hasta que reinicies.
-- Si tu gestor de mods escribe en `Plugins.txt` los `.esm` oficiales del juego, contarán como mods y
-  el bypass se desactivará. El log muestra la lista exacta.
-- No arregla partidas que ya estaban marcadas como modificadas.
+## Uninstallation
 
-## Compilar
+Remove `SFAF.dll` and `SFAF.ini`. From then on, the game treats your mods as always: playing and saving with them marks the save as modded.
 
-Hace falta Visual Studio 2022 con el toolset v143 y la carga de trabajo "Desarrollo para el
-escritorio con C++":
+## Technical overview
+
+The game asks one function whether the active plugins count as mods. SFAF redirects 27 of the 30 calls to it. The original function always runs first, and its "modded" answer only changes to "not modded" when every plugin behind it is authorized. The marks for console commands and modded saves are kept elsewhere, and SFAF never writes them.
+
+When everything is authorized, the game also skips the "achievements will be disabled" warning and the question about a different mod order when loading a save.
+
+Details, with the addresses and what each call does: [sfse/docs/GAME.md](sfse/docs/GAME.md).
+
+## Building from source
+
+See [sfse/README.md](sfse/README.md).
+
+## Project structure
 
 ```
-msbuild SFAF.sln /p:Configuration=Release /p:Platform=x64
+sfse/       SFSE plugin: source, tests, default configuration and technical notes
+images/     Mod page images
+docs/       Website
+release/    Packaged release
 ```
 
-El resultado queda en `x64\Release\vcruntime140_1.dll`. El código está en [src/](src/). Las firmas
-del juego, y cómo volver a encontrarlas tras una actualización, están en
-[docs/SIGNATURES.md](docs/SIGNATURES.md).
+## Credits
 
-## Créditos
+- [SFAE - Starfield Achievement Enabler](https://github.com/server-imp/SFAE), by server-imp (MIT), the starting point of the first version.
+- SunBeam, for the [research](https://fearlessrevolution.com/viewtopic.php?f=29&t=25679) behind SFAE.
+- The SFSE team, and meh321 for Address Library.
 
-SFAF parte de [SFAE - Starfield Achievement Enabler](https://github.com/server-imp/SFAE), de
-server-imp, distribuido bajo licencia MIT. SFAE agradecía a SunBeam sus
-[notas](https://fearlessrevolution.com/viewtopic.php?f=29&t=25679), que también son la base de
-este trabajo.
+## License
+
+[MIT](LICENSE).

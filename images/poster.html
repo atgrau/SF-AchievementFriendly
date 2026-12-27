@@ -1,0 +1,49 @@
+<!DOCTYPE html><meta charset="utf-8"><!-- poster.html?l=en|es|fr|de|it (1536x674), poster.html?t=1 thumbnail (1536x1024) --><style>
+*{box-sizing:border-box;margin:0}body{background:#05080d;color:#eee;font-family:Bahnschrift,sans-serif;overflow:hidden;position:relative}
+canvas{position:absolute;inset:0}
+.a{position:absolute}
+.t{font-family:"Arial Black",Impact;font-weight:900;line-height:.98;letter-spacing:-.03em;text-transform:uppercase;color:#ece9e2;text-shadow:0 4px 24px #000}
+.t b{color:#45c98b;font-weight:900;display:block}
+.tag{letter-spacing:.16em;color:#aeb6bd;text-transform:uppercase}
+.lg{display:inline-flex;align-items:center;gap:.55em;font-weight:600;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;border:1.5px solid #45c98b;border-radius:99px;background:#050a12d9;color:#fff;padding:.32em .85em}.lg svg{width:1.15em;height:1.15em;fill:none;stroke:#45c98b;stroke-width:1.8}.lg i{font-style:normal;color:#45c98b}
+.haz{height:20px;background:linear-gradient(#2f5c94 0 25%,#e3b448 25% 50%,#dd6b2f 50% 75%,#c4263a 75%)}
+.panel{border:1.5px solid #45c98b;border-radius:6px;background:#080d14ee;padding:16px 22px}
+.panel h2{font-weight:600;font-size:22px;text-align:center;text-transform:uppercase;letter-spacing:.05em;padding-bottom:12px;border-bottom:1px solid #26333f}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #1b2633;font-size:17px;text-transform:uppercase}
+.row:last-child{border:0}.row b{font-weight:600;white-space:nowrap;color:#45c98b}.row.no b{color:#e5574f}
+.f{border-left:3px solid #45c98b;padding-left:16px}.f h3{font-size:20px;text-transform:uppercase;font-weight:600;line-height:1.2}.f h3 b{display:block;color:#45c98b}.f p{font-size:16px;line-height:1.35;color:#c9d0d6;margin-top:6px}
+</style><canvas id="k"></canvas><div id="r"></div><script>
+const q=new URLSearchParams(location.search),L=q.get('l')||'en',T=q.get('t');
+const W=1536,H=T?1024:674;document.body.style.cssText=`width:${W}px;height:${H}px`;
+const X={
+en:{tag:'Only the mods you authorize',h:'Achievements stay on?',y:'Yes',n:'No',r:['Mods in your list','Achievement friendly Creations','Any other mod','Console commands','Saves already marked'],f:[['Your list,','mod by mod','Nothing is authorized until you write its name.'],['One mod missing','and nothing changes','The game disables achievements, as always.'],['Commands','still count','SFAF does not touch the detection of the game.']],end:'Not a blanket unlocker.'},
+es:{tag:'Logros con tus mods',h:'¿Se mantienen los logros?',y:'Sí',n:'No',r:['Mods de tu lista','Creaciones aptas para logros','Cualquier otro mod','Comandos de consola','Partidas ya marcadas'],f:[['Tu lista,','mod a mod','Nada está autorizado hasta que escribes su nombre.'],['Falta un mod','y nada cambia','El juego desactiva los logros, como siempre.'],['Los comandos','siguen contando','SFAF no toca la detección del juego.']],end:'Solo los que tú autorices.'},
+fr:{tag:'Uniquement les mods autorisés',h:'Succès conservés ?',y:'Oui',n:'Non',r:['Mods de votre liste','Créations compatibles succès','Tout autre mod','Commandes de console','Sauvegardes déjà marquées'],f:[['Votre liste,','mod par mod','Rien n’est autorisé tant que vous n’écrivez pas son nom.'],['Un mod manque','et rien ne change','Le jeu désactive les succès, comme toujours.'],['Les commandes','comptent toujours','SFAF ne touche pas à la détection du jeu.']],end:'Pas un passe-droit.'},
+de:{tag:'Nur Mods, die du freigibst',h:'Erfolge bleiben aktiv?',y:'Ja',n:'Nein',r:['Mods auf deiner Liste','Erfolgsfreundliche Creations','Jede andere Mod','Konsolenbefehle','Bereits markierte Spielstände'],f:[['Deine Liste,','Mod für Mod','Nichts ist freigegeben, bis du den Namen einträgst.'],['Fehlt eine Mod,','ändert sich nichts','Das Spiel deaktiviert Erfolge, wie immer.'],['Befehle','zählen weiterhin','SFAF rührt die Erkennung des Spiels nicht an.']],end:'Kein Freifahrtschein.'},
+it:{tag:'Solo le mod che autorizzi',h:'Obiettivi attivi?',y:'Sì',n:'No',r:['Mod della tua lista','Creations con obiettivi','Qualsiasi altra mod','Comandi della console','Salvataggi già segnati'],f:[['La tua lista,','mod per mod','Niente è autorizzato finché non scrivi il nome.'],['Manca una mod','e non cambia nulla','Il gioco disattiva gli obiettivi, come sempre.'],['I comandi','contano ancora','SFAF non tocca il rilevamento del gioco.']],end:'Non è un via libera a tutto.'}}[L];
+const star=(R,r)=>[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;return (100+d*Math.cos(a)).toFixed(1)+','+(100+d*Math.sin(a)).toFixed(1)}).join(' ');
+const badge=s=>`<svg width="${s}" height="${s}" viewBox="0 0 200 200" style="overflow:visible"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6f0cc"/><stop offset=".5" stop-color="#45c98b"/><stop offset="1" stop-color="#1d6b49"/></linearGradient><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<circle cx="100" cy="100" r="82" fill="#45c98b" opacity=".35" filter="url(#b)"/><circle cx="100" cy="100" r="84" fill="#0a1520" stroke="#ece9e2" stroke-width="5"/><circle cx="100" cy="100" r="73" fill="none" stroke="#45c98b" stroke-width="2" stroke-dasharray="2 7"/><polygon points="${star(56,24)}" fill="url(#g)" stroke="#d9ffed" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="160" cy="158" r="27" fill="#45c98b" stroke="#05080d" stroke-width="6"/><path d="M147 158l9 10 17-19" fill="none" stroke="#05080d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const LG=`<span class="lg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2.6 8.5h18.8M2.6 15.5h18.8"/></svg>${{en:'Any game language',es:'Con el juego en cualquier idioma',fr:'Toutes les langues du jeu',de:'Jede Spielsprache',it:'Qualsiasi lingua del gioco'}[L]}</span>`;
+r.innerHTML=T?`
+<div class="a" style="left:0;right:0;top:956px;text-align:center;font-size:26px">${LG}</div>
+<div class="a t" style="left:0;right:0;top:86px;text-align:center;font-size:168px">Achievement<b>Friendly</b></div>
+<div class="a haz" style="left:0;right:0;top:462px"></div>
+<div class="a tag" style="left:0;right:0;top:502px;text-align:center;font-size:36px">${X.tag}</div>
+<div class="a" style="left:588px;top:600px">${badge(360)}</div>`:`
+<div class="a t" style="left:60px;top:86px;font-size:82px">Achievement<b>Friendly</b></div>
+<div class="a haz" style="left:0;width:720px;top:296px"></div>
+<div class="a tag" style="left:64px;top:334px;font-size:21px">${X.tag}</div>
+<div class="a" style="left:760px;top:88px">${badge(260)}</div>
+<div class="a" style="left:62px;top:380px;font-size:16px">${LG}</div>
+<div class="a panel" style="left:1076px;top:58px;width:412px"><h2>${X.h}</h2>${X.r.map((t,i)=>`<div class="row ${i>1?'no':''}"><span>${t}</span><b>${i>1?X.n:X.y}</b></div>`).join('')}</div>
+${X.f.map((f,i)=>`<div class="a f" style="left:${66+i*476}px;top:456px;width:430px"><h3>${f[0]}<b>${f[1]}</b></h3><p>${f[2]}</p></div>`).join('')}
+<div class="a" style="left:0;right:0;top:606px;text-align:center;letter-spacing:.32em;text-transform:uppercase;font-size:20px">${X.end}</div>`;
+k.width=W;k.height=H;const g=k.getContext('2d');let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+let G=g.createRadialGradient(W*.55,H*.2,0,W*.55,H*.2,W*.7);G.addColorStop(0,'#143a40');G.addColorStop(.5,'#0a1a20');G.addColorStop(1,'#04070b');g.fillStyle=G;g.fillRect(0,0,W,H);
+for(let i=0;i<900;i++){g.globalAlpha=R()*.8;g.fillStyle=R()<.15?'#ffd9a0':'#cfe2ff';const z=R()**6*2.2+.4;g.beginPath();g.arc(R()*W,R()*H,z,0,7);g.fill()}g.globalAlpha=1;
+const pl=(x,y,d,c1)=>{g.save();g.shadowColor='#6feec0';g.shadowBlur=50;g.fillStyle='#0a1420';g.beginPath();g.arc(x,y,d,0,7);g.fill();g.restore();g.save();g.beginPath();g.arc(x,y,d,0,7);g.clip();for(let i=0;i<260;i++){g.globalAlpha=.10;g.fillStyle=R()<.5?c1:'#000';g.beginPath();g.ellipse(x-d+R()*2*d,y-d+R()*2*d,R()*d*.4,R()*d*.06,-.3,0,7);g.fill()}g.globalAlpha=1;const h=g.createRadialGradient(x-d*.5,y-d*.6,d*.1,x,y,d*1.05);h.addColorStop(0,'#4aa08055');h.addColorStop(.6,'#04070bcc');h.addColorStop(1,'#04070b');g.fillStyle=h;g.fillRect(x-d,y-d,2*d,2*d);g.restore()};
+T?(pl(1450,900,260,'#3a9a78'),pl(70,640,120,'#5a86b0')):pl(890,740,420,'#3a9a78');
+g.fillStyle='#04070b88';if(!T)g.fillRect(0,436,W,H);
+</script>

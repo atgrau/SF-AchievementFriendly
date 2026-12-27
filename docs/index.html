@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achievement Friendly · Starfield mod</title>
+<meta name="description" content="Keeps achievements enabled with the mods you authorize in a configurable list. Not a blanket unlocker. Works with the game in any language.">
+<meta property="og:title" content="Achievement Friendly · Starfield mod">
+<meta property="og:description" content="Keeps achievements enabled with the mods you authorize in a configurable list. Not a blanket unlocker. Works with the game in any language.">
+<meta property="og:image" content="https://atgrau.github.io/SF-AchievementFriendly/img/thumbnail.jpg">
+<style>
+:root{
+  --bg:#05080d; --panel:#0b1119; --line:#1b2633; --text:#e6e9ec; --muted:#8e9ba8;
+  --accent:#45c98b; --red:#e5574f; --green:#45c98b;
+  --font:"Bahnschrift","DIN Alternate","Barlow","Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6}
+a{color:#6fe0ab;text-decoration:none}
+a:hover{text-decoration:underline}
+code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.88em;background:#111a24;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(5,8,13,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:28px}
+nav .brand{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:var(--text);margin-right:auto}
+nav .brand span{color:var(--accent)}
+nav a.l{color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+nav a.l:hover{color:var(--text);text-decoration:none}
+.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:4px;padding:2px}
+.langs button{background:none;border:0;color:var(--muted);font:600 12px var(--font);letter-spacing:.08em;padding:4px 7px;border-radius:3px;cursor:pointer}
+.langs button:hover{color:var(--text)}
+.langs button[aria-pressed="true"]{background:var(--accent);color:#04140c}
+
+header.hero{max-width:1100px;margin:0 auto;padding:28px 24px 8px}
+header.hero img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+.lead{max-width:780px;margin:28px auto 0;text-align:center}
+.lead p.big{font-size:22px;line-height:1.45;margin:0 0 14px}
+.lead p.lore{color:var(--muted);font-style:italic;margin:0}
+.cta{display:flex;gap:14px;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:4px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.btn.primary{background:var(--accent);color:#04140c}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+
+section{max-width:1100px;margin:0 auto;padding:56px 24px 8px}
+h2{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+h3{font-size:28px;line-height:1.2;margin:0 0 22px;font-weight:600}
+h4{font-size:18px;margin:0 0 8px;font-weight:600;letter-spacing:.02em}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:20px 22px}
+.card p{margin:0;color:#c9d0d6}
+
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:16px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;background:#0e1620}
+tr:last-child td{border-bottom:0}
+td.free{color:var(--green)} td.paid{color:#e8b04a} td.block{color:var(--red)}
+.tablewrap{overflow-x:auto}
+.note{font-size:15px;color:var(--muted);margin-top:12px}
+
+@media (max-width:820px){nav a.l{display:none}}
+
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.tech{grid-template-columns:1fr}}
+.tech .card{border-top-color:#2f6fa8;min-width:0}
+pre{margin:0;overflow-x:auto;font:15px/1.6 var(--mono);color:#c9d0d6}
+.tech ul{margin:0;padding-left:18px;color:#c9d0d6}
+.tech li{margin-bottom:6px}
+ol.steps{margin:0;padding-left:20px;color:#c9d0d6}
+ol.steps li{margin-bottom:8px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 26px}
+.stat{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.stat b{display:block;font-size:26px;font-weight:600}
+.stat span{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+footer{max-width:1100px;margin:64px auto 0;padding:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="brand" href="#">Achievement <span>Friendly</span></a>
+  <a class="l" href="#how" data-i18n="how">How it works</a>
+  <a class="l" href="#limits" data-i18n="limits">Limits</a>
+  <a class="l" href="#setup" data-i18n="setup">Setup</a>
+  <a class="l" href="https://github.com/atgrau/SF-AchievementFriendly">GitHub</a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="es">ES</button>
+    <button type="button" data-lang="fr">FR</button>
+    <button type="button" data-lang="de">DE</button>
+    <button type="button" data-lang="it">IT</button>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <img id="poster" src="img/title_en.jpg" width="1536" height="674" alt="Achievement Friendly 1.0">
+  <div class="lead"><p class="big" data-i18n="big">Keeps achievements enabled with the mods you authorize, one by one, in a configurable list. With anything else, the game disables them as always. Works with the game in any language.</p></div>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/atgrau/SF-AchievementFriendly/releases/latest" data-i18n="dl">Download 1.0</a>
+    <a class="btn ghost" href="https://github.com/atgrau/SF-AchievementFriendly" data-i18n="gh">Source on GitHub</a>
+  </div>
+</header>
+
+<section id="how">
+  <h2 data-i18n="how">How it works</h2>
+  <h3 data-i18n="t1">Not a blanket unlocker</h3>
+  <p data-i18n="p1">Achievement enablers usually remove the check of the game, so everything passes. This one keeps the check and only answers for the mods in your list.</p>
+  <div class="tablewrap"><table>
+    <tr><th data-i18n="act">What is active</th><th data-i18n="ach">Achievements</th></tr>
+    <tr><td data-i18n="r.0">Only mods in your list</td><td class="free" data-i18n="on">Enabled</td></tr>
+    <tr><td data-i18n="r.1">Achievement friendly Creations, alone or with mods in your list</td><td class="free" data-i18n="on">Enabled</td></tr>
+    <tr><td data-i18n="r.2">Any mod that is not in your list, even a single one</td><td class="block" data-i18n="off">Disabled by the game</td></tr>
+    <tr><td data-i18n="r.3">Console commands that the game penalizes</td><td class="block" data-i18n="off">Disabled by the game</td></tr>
+    <tr><td data-i18n="r.4">A save already marked as modded</td><td class="block" data-i18n="off">Disabled by the game</td></tr>
+  </table></div>
+  <p class="note" data-i18n="note1">The list is empty when you install it: nothing is authorized until you write its name. The mod cannot know what other mods do, so authorize only those you consider fair.</p>
+</section>
+
+<section id="limits">
+  <h2 data-i18n="limits">Limits</h2>
+  <h3 data-i18n="t2">What it does not touch</h3>
+  <div class="cards">
+    <div class="card"><h4 data-i18n="c.0.0">Console commands</h4><p data-i18n="c.0.1">Their detection is not intercepted. A command that disables achievements in the base game still does, and still marks the save.</p></div>
+    <div class="card"><h4 data-i18n="c.1.0">Modded saves</h4><p data-i18n="c.1.1">Saves already marked as modded are not cleaned or repaired.</p></div>
+    <div class="card"><h4 data-i18n="c.2.0">Missing content warning</h4><p data-i18n="c.2.1">It still appears when a save needs a mod you no longer have.</p></div>
+    <div class="card"><h4 data-i18n="c.3.0">Achievements themselves</h4><p data-i18n="c.3.1">It does not unlock any. You still have to earn them.</p></div>
+  </div>
+  <p class="note" data-i18n="note2">If something is not as expected (another game version, an error in the list), the mod does nothing and the game decides.</p>
+</section>
+
+<section id="setup">
+  <h2 data-i18n="setup">Setup</h2>
+  <h3 data-i18n="t3">Install it and write your list</h3>
+  <div class="tech">
+    <div class="card"><h4 data-i18n="k0">Installation</h4><ol class="steps">
+      <li data-i18n="s.0">Install <a href="https://sfse.silverlock.org/">SFSE</a> 0.2.21 and <a href="https://www.nexusmods.com/starfield/mods/3256">Address Library</a>. Remove any other achievement enabler.</li><li data-i18n="s.1">Install the mod with a mod manager, or copy its <code>SFSE</code> folder into the game's <code>Data</code> folder.</li><li data-i18n="s.2">Write your mods in <code>Data\SFSE\Plugins\SFAF.ini</code>, one per line, with their exact file name.</li><li data-i18n="s.3">Start the game with <code>sfse_loader.exe</code>.</li>
+    </ol></div>
+    <div class="card"><h4>SFAF.ini</h4><pre>[General]
+enabled = true
+
+[Mods]
+OutOfStock.esm
+FastTravelRestrictions.esm</pre></div>
+  </div>
+  <p class="note" data-i18n="note3">Only for Starfield 1.16.244 on Steam. The log, <code>Documents\My Games\Starfield\SFSE\Logs\SFAF.log</code>, shows what was decided about each plugin and why.</p>
+</section>
+
+<footer>
+  <span data-i18n="foot">Achievement Friendly 1.0 · A mod for Starfield by Albert Grau</span>
+  <span><a href="https://github.com/atgrau/SF-AchievementFriendly">GitHub</a></span>
+</footer>
+
+<script>
+const I18N = {
+ "en": {
+  "title": "Achievement Friendly · Starfield mod",
+  "desc": "Keeps achievements enabled with the mods you authorize in a configurable list. Not a blanket unlocker. Works with the game in any language.",
+  "how": "How it works", "limits": "Limits", "setup": "Setup",
+  "alt": "Achievement Friendly 1.0: only the mods you authorize.",
+  "big": "Keeps achievements enabled with the mods you authorize, one by one, in a configurable list. With anything else, the game disables them as always. Works with the game in any language.",
+  "dl": "Download 1.0", "gh": "Source on GitHub",
+  "t1": "Not a blanket unlocker",
+  "p1": "Achievement enablers usually remove the check of the game, so everything passes. This one keeps the check and only answers for the mods in your list.",
+  "act": "What is active", "ach": "Achievements", "on": "Enabled", "off": "Disabled by the game",
+  "r.0": "Only mods in your list", "r.1": "Achievement friendly Creations, alone or with mods in your list", "r.2": "Any mod that is not in your list, even a single one", "r.3": "Console commands that the game penalizes", "r.4": "A save already marked as modded",
+  "note1": "The list is empty when you install it: nothing is authorized until you write its name. The mod cannot know what other mods do, so authorize only those you consider fair.",
+  "t2": "What it does not touch",
+  "c.0.0": "Console commands", "c.0.1": "Their detection is not intercepted. A command that disables achievements in the base game still does, and still marks the save.",
+  "c.1.0": "Modded saves", "c.1.1": "Saves already marked as modded are not cleaned or repaired.",
+  "c.2.0": "Missing content warning", "c.2.1": "It still appears when a save needs a mod you no longer have.",
+  "c.3.0": "Achievements themselves", "c.3.1": "It does not unlock any. You still have to earn them.",
+  "note2": "If something is not as expected (another game version, an error in the list), the mod does nothing and the game decides.",
+  "t3": "Install it and write your list", "k0": "Installation",
+  "s.0": "Install <a href=\"https://sfse.silverlock.org/\">SFSE</a> 0.2.21 and <a href=\"https://www.nexusmods.com/starfield/mods/3256\">Address Library</a>. Remove any other achievement enabler.",
+  "s.1": "Install the mod with a mod manager, or copy its <code>SFSE</code> folder into the game's <code>Data</code> folder.",
+  "s.2": "Write your mods in <code>Data\\SFSE\\Plugins\\SFAF.ini</code>, one per line, with their exact file name.",
+  "s.3": "Start the game with <code>sfse_loader.exe</code>.",
+  "note3": "Only for Starfield 1.16.244 on Steam. The log, <code>Documents\\My Games\\Starfield\\SFSE\\Logs\\SFAF.log</code>, shows what was decided about each plugin and why.",
+  "foot": "Achievement Friendly 1.0 · A mod for Starfield by Albert Grau"
+ },
+ "es": {
+  "title": "Achievement Friendly · Mod de Starfield",
+  "desc": "Mantiene los logros con los mods de una lista configurable: solo los que tú autorices. Funciona con el juego en cualquier idioma.",
+  "how": "Cómo funciona", "limits": "Límites", "setup": "Instalación",
+  "alt": "Achievement Friendly 1.0: solo los mods que autorizas.",
+  "big": "Mantiene los logros con los mods que tú autorizas, uno a uno, en una lista configurable. Con cualquier otra cosa, el juego los desactiva como siempre. Funciona con el juego en cualquier idioma.",
+  "dl": "Descargar 1.0", "gh": "Código en GitHub",
+  "t1": "Solo los que tú autorices",
+  "p1": "Los mods que activan los logros suelen anular la comprobación del juego, y así pasa todo. Este la conserva y solo responde por los mods de tu lista.",
+  "act": "Qué hay activo", "ach": "Logros", "on": "Activos", "off": "Los desactiva el juego",
+  "r.0": "Solo mods de tu lista", "r.1": "Creaciones aptas para logros, solas o con mods de tu lista", "r.2": "Cualquier mod que no esté en tu lista, aunque sea uno solo", "r.3": "Comandos de consola que el juego penaliza", "r.4": "Una partida ya marcada como modificada",
+  "note1": "La lista viene vacía: nada está autorizado hasta que escribes su nombre. El mod no puede saber qué hacen los demás, así que autoriza solo los que te parezcan justos.",
+  "t2": "Lo que no toca",
+  "c.0.0": "Comandos de consola", "c.0.1": "No intercepta su detección. Un comando que desactiva los logros en el juego base lo sigue haciendo, y sigue marcando la partida.",
+  "c.1.0": "Partidas modificadas", "c.1.1": "No limpia ni repara las partidas que ya están marcadas como modificadas.",
+  "c.2.0": "Aviso de contenido que falta", "c.2.1": "Sigue saliendo cuando una partida necesita un mod que ya no tienes.",
+  "c.3.0": "Los propios logros", "c.3.1": "No desbloquea ninguno. Te los tienes que ganar igual.",
+  "note2": "Si algo no es como se espera (otra versión del juego, un error en la lista), el mod no hace nada y decide el juego.",
+  "t3": "Instálalo y escribe tu lista", "k0": "Pasos",
+  "s.0": "Instala <a href=\"https://sfse.silverlock.org/\">SFSE</a> 0.2.21 y <a href=\"https://www.nexusmods.com/starfield/mods/3256\">Address Library</a>. Quita cualquier otro mod que active los logros.",
+  "s.1": "Instala el mod con un gestor de mods, o copia su carpeta <code>SFSE</code> en la carpeta <code>Data</code> del juego.",
+  "s.2": "Escribe tus mods en <code>Data\\SFSE\\Plugins\\SFAF.ini</code>, uno por línea, con el nombre exacto del archivo.",
+  "s.3": "Abre el juego con <code>sfse_loader.exe</code>.",
+  "note3": "Solo para Starfield 1.16.244 de Steam. El log, <code>Documentos\\My Games\\Starfield\\SFSE\\Logs\\SFAF.log</code>, muestra qué se ha decidido sobre cada plugin y por qué.",
+  "foot": "Achievement Friendly 1.0 · Un mod para Starfield de Albert Grau"
+ },
+ "fr": {
+  "title": "Achievement Friendly · Mod pour Starfield",
+  "desc": "Conserve les succès avec les mods que vous autorisez dans une liste configurable. Pas un passe-droit. Fonctionne avec le jeu dans toutes les langues.",
+  "how": "Fonctionnement", "limits": "Limites", "setup": "Installation",
+  "alt": "Achievement Friendly 1.0 : uniquement les mods autorisés.",
+  "big": "Conserve les succès avec les mods que vous autorisez, un par un, dans une liste configurable. Avec tout le reste, le jeu les désactive comme toujours. Fonctionne avec le jeu dans toutes les langues.",
+  "dl": "Télécharger 1.0", "gh": "Code sur GitHub",
+  "t1": "Pas un passe-droit",
+  "p1": "Les mods qui réactivent les succès suppriment en général la vérification du jeu, et tout passe. Celui-ci la conserve et ne répond que des mods de votre liste.",
+  "act": "Ce qui est actif", "ach": "Succès", "on": "Actifs", "off": "Désactivés par le jeu",
+  "r.0": "Uniquement des mods de votre liste", "r.1": "Créations compatibles avec les succès, seules ou avec des mods de votre liste", "r.2": "Tout mod absent de votre liste, même un seul", "r.3": "Commandes de console pénalisées par le jeu", "r.4": "Une sauvegarde déjà marquée comme modifiée",
+  "note1": "La liste est vide à l'installation : rien n'est autorisé tant que vous n'écrivez pas son nom. Le mod ne peut pas savoir ce que font les autres : n'autorisez que ceux que vous jugez équitables.",
+  "t2": "Ce qu'il ne touche pas",
+  "c.0.0": "Commandes de console", "c.0.1": "Leur détection n'est pas interceptée. Une commande qui désactive les succès dans le jeu de base le fait toujours, et marque toujours la sauvegarde.",
+  "c.1.0": "Sauvegardes modifiées", "c.1.1": "Les sauvegardes déjà marquées comme modifiées ne sont ni nettoyées ni réparées.",
+  "c.2.0": "Avertissement de contenu manquant", "c.2.1": "Il apparaît toujours quand une sauvegarde a besoin d'un mod que vous n'avez plus.",
+  "c.3.0": "Les succès eux-mêmes", "c.3.1": "Il n'en débloque aucun. Il faut toujours les mériter.",
+  "note2": "Si quelque chose n'est pas comme prévu (autre version du jeu, erreur dans la liste), le mod ne fait rien et c'est le jeu qui décide.",
+  "t3": "Installez-le et écrivez votre liste", "k0": "Étapes",
+  "s.0": "Installez <a href=\"https://sfse.silverlock.org/\">SFSE</a> 0.2.21 et <a href=\"https://www.nexusmods.com/starfield/mods/3256\">Address Library</a>. Retirez tout autre mod qui réactive les succès.",
+  "s.1": "Installez le mod avec un gestionnaire de mods, ou copiez son dossier <code>SFSE</code> dans le dossier <code>Data</code> du jeu.",
+  "s.2": "Écrivez vos mods dans <code>Data\\SFSE\\Plugins\\SFAF.ini</code>, un par ligne, avec le nom exact du fichier.",
+  "s.3": "Lancez le jeu avec <code>sfse_loader.exe</code>.",
+  "note3": "Uniquement pour Starfield 1.16.244 sur Steam. Le journal, <code>Documents\\My Games\\Starfield\\SFSE\\Logs\\SFAF.log</code>, indique ce qui a été décidé pour chaque plugin et pourquoi.",
+  "foot": "Achievement Friendly 1.0 · Un mod pour Starfield par Albert Grau"
+ },
+ "de": {
+  "title": "Achievement Friendly · Starfield-Mod",
+  "desc": "Hält Erfolge mit den Mods aktiv, die du in einer konfigurierbaren Liste freigibst. Kein Freifahrtschein. Funktioniert mit jeder Spielsprache.",
+  "how": "Funktionsweise", "limits": "Grenzen", "setup": "Einrichtung",
+  "alt": "Achievement Friendly 1.0: nur Mods, die du freigibst.",
+  "big": "Hält Erfolge mit den Mods aktiv, die du einzeln in einer konfigurierbaren Liste freigibst. Bei allem anderen deaktiviert das Spiel sie wie immer. Funktioniert mit jeder Spielsprache.",
+  "dl": "1.0 herunterladen", "gh": "Quellcode auf GitHub",
+  "t1": "Kein Freifahrtschein",
+  "p1": "Mods, die Erfolge wieder aktivieren, entfernen meist die Prüfung des Spiels, und alles kommt durch. Diese behält die Prüfung bei und bürgt nur für die Mods auf deiner Liste.",
+  "act": "Was aktiv ist", "ach": "Erfolge", "on": "Aktiv", "off": "Vom Spiel deaktiviert",
+  "r.0": "Nur Mods auf deiner Liste", "r.1": "Erfolgsfreundliche Creations, allein oder mit Mods auf deiner Liste", "r.2": "Jede Mod, die nicht auf deiner Liste steht, auch eine einzige", "r.3": "Konsolenbefehle, die das Spiel bestraft", "r.4": "Ein Spielstand, der bereits als modifiziert markiert ist",
+  "note1": "Die Liste ist nach der Installation leer: Nichts ist freigegeben, bis du den Namen einträgst. Die Mod kann nicht wissen, was andere Mods tun. Gib nur frei, was du für fair hältst.",
+  "t2": "Was sie nicht anrührt",
+  "c.0.0": "Konsolenbefehle", "c.0.1": "Ihre Erkennung wird nicht abgefangen. Ein Befehl, der im Grundspiel Erfolge deaktiviert, tut das weiterhin und markiert weiterhin den Spielstand.",
+  "c.1.0": "Modifizierte Spielstände", "c.1.1": "Bereits markierte Spielstände werden weder bereinigt noch repariert.",
+  "c.2.0": "Warnung vor fehlenden Inhalten", "c.2.1": "Sie erscheint weiterhin, wenn ein Spielstand eine Mod braucht, die du nicht mehr hast.",
+  "c.3.0": "Die Erfolge selbst", "c.3.1": "Sie schaltet keine frei. Verdienen musst du sie dir weiterhin.",
+  "note2": "Ist etwas nicht wie erwartet (andere Spielversion, Fehler in der Liste), tut die Mod nichts und das Spiel entscheidet.",
+  "t3": "Installieren und Liste schreiben", "k0": "Schritte",
+  "s.0": "Installiere <a href=\"https://sfse.silverlock.org/\">SFSE</a> 0.2.21 und <a href=\"https://www.nexusmods.com/starfield/mods/3256\">Address Library</a>. Entferne jede andere Mod, die Erfolge aktiviert.",
+  "s.1": "Installiere die Mod mit einem Mod-Manager oder kopiere ihren Ordner <code>SFSE</code> in den Ordner <code>Data</code> des Spiels.",
+  "s.2": "Trage deine Mods in <code>Data\\SFSE\\Plugins\\SFAF.ini</code> ein, eine pro Zeile, mit dem genauen Dateinamen.",
+  "s.3": "Starte das Spiel mit <code>sfse_loader.exe</code>.",
+  "note3": "Nur für Starfield 1.16.244 auf Steam. Das Protokoll <code>Dokumente\\My Games\\Starfield\\SFSE\\Logs\\SFAF.log</code> zeigt, was zu jedem Plugin entschieden wurde und warum.",
+  "foot": "Achievement Friendly 1.0 · Eine Mod für Starfield von Albert Grau"
+ },
+ "it": {
+  "title": "Achievement Friendly · Mod per Starfield",
+  "desc": "Mantiene gli obiettivi con le mod che autorizzi in una lista configurabile. Non è un via libera a tutto. Funziona con il gioco in qualsiasi lingua.",
+  "how": "Come funziona", "limits": "Limiti", "setup": "Installazione",
+  "alt": "Achievement Friendly 1.0: solo le mod che autorizzi.",
+  "big": "Mantiene gli obiettivi attivi con le mod che autorizzi, una per una, in una lista configurabile. Con tutto il resto, il gioco li disattiva come sempre. Funziona con il gioco in qualsiasi lingua.",
+  "dl": "Scarica 1.0", "gh": "Codice su GitHub",
+  "t1": "Non è un via libera a tutto",
+  "p1": "Le mod che riattivano gli obiettivi di solito eliminano il controllo del gioco, e passa tutto. Questa lo conserva e risponde solo per le mod della tua lista.",
+  "act": "Cosa è attivo", "ach": "Obiettivi", "on": "Attivi", "off": "Disattivati dal gioco",
+  "r.0": "Solo mod della tua lista", "r.1": "Creations compatibili con gli obiettivi, da sole o con mod della tua lista", "r.2": "Qualsiasi mod che non sia nella tua lista, anche una sola", "r.3": "Comandi della console penalizzati dal gioco", "r.4": "Un salvataggio già segnato come modificato",
+  "note1": "La lista è vuota all'installazione: niente è autorizzato finché non ne scrivi il nome. La mod non può sapere cosa fanno le altre: autorizza solo quelle che ritieni corrette.",
+  "t2": "Cosa non tocca",
+  "c.0.0": "Comandi della console", "c.0.1": "Il loro rilevamento non viene intercettato. Un comando che disattiva gli obiettivi nel gioco base lo fa ancora, e segna ancora il salvataggio.",
+  "c.1.0": "Salvataggi modificati", "c.1.1": "I salvataggi già segnati come modificati non vengono ripuliti né riparati.",
+  "c.2.0": "Avviso di contenuti mancanti", "c.2.1": "Appare ancora quando un salvataggio richiede una mod che non hai più.",
+  "c.3.0": "Gli obiettivi stessi", "c.3.1": "Non ne sblocca nessuno. Devi comunque guadagnarteli.",
+  "note2": "Se qualcosa non è come previsto (un'altra versione del gioco, un errore nella lista), la mod non fa nulla e decide il gioco.",
+  "t3": "Installala e scrivi la tua lista", "k0": "Passaggi",
+  "s.0": "Installa <a href=\"https://sfse.silverlock.org/\">SFSE</a> 0.2.21 e <a href=\"https://www.nexusmods.com/starfield/mods/3256\">Address Library</a>. Rimuovi qualsiasi altra mod che attivi gli obiettivi.",
+  "s.1": "Installa la mod con un gestore di mod, oppure copia la sua cartella <code>SFSE</code> nella cartella <code>Data</code> del gioco.",
+  "s.2": "Scrivi le tue mod in <code>Data\\SFSE\\Plugins\\SFAF.ini</code>, una per riga, con il nome esatto del file.",
+  "s.3": "Avvia il gioco con <code>sfse_loader.exe</code>.",
+  "note3": "Solo per Starfield 1.16.244 su Steam. Il log, <code>Documenti\\My Games\\Starfield\\SFSE\\Logs\\SFAF.log</code>, mostra cosa è stato deciso per ogni plugin e perché.",
+  "foot": "Achievement Friendly 1.0 · Una mod per Starfield di Albert Grau"
+ }
+};
+function setLang(lang) {
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelector('meta[name="description"]').content = t.desc;
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.innerHTML = t[e.dataset.i18n]; });
+  const poster = document.getElementById('poster');
+  poster.src = 'img/title_' + lang + '.jpg';
+  poster.alt = t.alt;
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+}
+let saved = new URLSearchParams(location.search).get('lang');
+try { saved = saved || localStorage.getItem('lang'); } catch (e) {}
+const wanted = [saved, ...(navigator.languages || [])].filter(Boolean).map(l => l.slice(0, 2).toLowerCase());
+setLang(wanted.find(l => I18N[l]) || 'en');
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+  setLang(b.dataset.lang);
+  try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+}));
+</script>
+</body>
+</html>

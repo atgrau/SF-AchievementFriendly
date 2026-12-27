@@ -396,3 +396,9 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Packaged releases are part of the repository
+!/release/
+
+# Notes for the mod page
+release/*/nexus/
