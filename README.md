@@ -6,8 +6,6 @@
 
 Keeps Starfield achievements enabled with the mods **you authorize**, one by one, in a configurable list. With anything else, the game disables them as always.
 
-**Works with the game in any language.**
-
 ## Not a blanket unlocker
 
 Achievement enablers usually remove the check of the game, so everything passes. SFAF keeps the check and only answers for the mods in your list:
