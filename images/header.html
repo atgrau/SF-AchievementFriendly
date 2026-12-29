@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><!-- header.html (1300x372, Nexus header), header.html?t=1 (1600x900, Nexus thumbnail) --><style>
+*{box-sizing:border-box;margin:0}body{background:#05080d;color:#eee;font-family:Bahnschrift,sans-serif;overflow:hidden;position:relative}
+canvas{position:absolute;inset:0}.a{position:absolute}
+.t{font-family:"Arial Black",Impact;font-weight:900;line-height:.98;letter-spacing:-.03em;text-transform:uppercase;color:#ece9e2;text-shadow:0 4px 24px #000}.t b{color:#45c98b;font-weight:900;display:block}
+.tag{letter-spacing:.16em;color:#d3d9de;text-transform:uppercase}
+.haz{background:linear-gradient(#2f5c94 0 25%,#e3b448 25% 50%,#dd6b2f 50% 75%,#c4263a 75%)}
+</style><canvas id="k"></canvas><div id="r"></div><script>
+const T=new URLSearchParams(location.search).get('t'),W=T?1600:1300,H=T?900:372;document.body.style.cssText=`width:${W}px;height:${H}px`;
+const star=(R,r)=>[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;return (100+d*Math.cos(a)).toFixed(1)+','+(100+d*Math.sin(a)).toFixed(1)}).join(' ');
+const badge=s=>`<svg width="${s}" height="${s}" viewBox="0 0 200 200" style="overflow:visible"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6f0cc"/><stop offset=".5" stop-color="#45c98b"/><stop offset="1" stop-color="#1d6b49"/></linearGradient><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs><circle cx="100" cy="100" r="82" fill="#45c98b" opacity=".35" filter="url(#b)"/><circle cx="100" cy="100" r="84" fill="#0a1520" stroke="#ece9e2" stroke-width="5"/><circle cx="100" cy="100" r="73" fill="none" stroke="#45c98b" stroke-width="2" stroke-dasharray="2 7"/><polygon points="${star(56,24)}" fill="url(#g)" stroke="#d9ffed" stroke-width="1.5" stroke-linejoin="round"/><circle cx="160" cy="158" r="27" fill="#45c98b" stroke="#05080d" stroke-width="6"/><path d="M147 158l9 10 17-19" fill="none" stroke="#05080d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+r.innerHTML=T?`<div class="a t" style="left:0;right:0;top:64px;text-align:center;font-size:176px">Achievement<b>Friendly</b></div><div class="a haz" style="left:0;right:0;top:436px;height:22px"></div><div class="a" style="left:620px;top:500px">${badge(360)}</div>`
+:`<div class="a t" style="left:60px;top:66px;font-size:86px">Achievement<b>Friendly</b></div><div class="a haz" style="left:0;width:750px;top:258px;height:14px"></div><div class="a tag" style="left:64px;top:292px;font-size:21px">Only the mods you authorize</div><div class="a" style="left:900px;top:36px">${badge(280)}</div>`;
+k.width=W*2;k.height=H*2;k.style.width=W+'px';k.style.height=H+'px';const g=k.getContext('2d');g.scale(2,2);let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+let G=g.createRadialGradient(W*.6,H*.2,0,W*.6,H*.2,W*.7);G.addColorStop(0,'#143a40');G.addColorStop(.5,'#0a1a20');G.addColorStop(1,'#04070b');g.fillStyle=G;g.fillRect(0,0,W,H);
+for(let i=0;i<600;i++){g.globalAlpha=R()*.8;g.fillStyle=R()<.15?'#ffd9a0':'#cfe2ff';const z=R()**6*2+.4;g.beginPath();g.arc(R()*W,R()*H,z,0,7);g.fill()}g.globalAlpha=1;
+const x=T?800:1040,y=T?1130:640,d=T?480:420;g.save();g.shadowColor='#6feec0';g.shadowBlur=100;g.fillStyle='#050b10';g.beginPath();g.arc(x,y,d,0,7);g.fill();g.restore();
+</script>

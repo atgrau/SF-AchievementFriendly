@@ -2,7 +2,7 @@
 
 ![Achievement Friendly 1.0](images/title_1.0.png)
 
-**[Website](https://atgrau.github.io/SF-AchievementFriendly/)** · **[Download 1.0](https://github.com/atgrau/SF-AchievementFriendly/releases/tag/v1.0)**
+**[Website](https://atgrau.github.io/SF-AchievementFriendly/)** · **[Nexus Mods](https://www.nexusmods.com/starfield/mods/19349)** · **[Download 1.0](https://github.com/atgrau/SF-AchievementFriendly/releases/tag/v1.0)**
 
 Keeps Starfield achievements enabled with the mods **you authorize**, one by one, in a configurable list. With anything else, the game disables them as always.
 
