@@ -402,3 +402,6 @@ FodyWeavers.xsd
 
 # Notes for the mod page
 release/*/nexus/
+
+# Header of the mod page
+images/header.html
